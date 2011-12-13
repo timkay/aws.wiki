@@ -10,6 +10,8 @@ If object is "-", then a list of files (separated by whitespace) is read from st
 
 deletes obj3, obj1, obj2, and obj4 from mybucket.
 
+Note: if you delete a file that doesn't exist, S3 considers it a success, as long as you have write access to the bucket. Thus, you can test dmo by deleting non-existent files.
+
 ### Native Interface
 
 The native interface is also supported:
