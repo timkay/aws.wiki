@@ -10,6 +10,8 @@ If object is "-", then a list of files (separated by whitespace) is read from st
 
 deletes obj3, obj1, obj2, and obj4 from mybucket.
 
+### Native Interface
+
 The native interface is also supported:
 
     aws put --md5 bucket?delete file.xml
@@ -23,3 +25,19 @@ or generated from a script (also via stdin):
     generate_xml |aws put --md5 bucket?delete
 
 deletes the objects according to the XML. The data read from stdin is stored in a temporary file.
+
+Example:
+
+    aws put --md5 bucket?delete -
+    <Delete>
+        <Object><Key>a</Key></Object>
+    </Delete>
+    ^D
+
+produces:
+
+    +-----+--------------+---------------+
+    | Key |     Code     |    Message    |
+    +-----+--------------+---------------+
+    | a   | AccessDenied | Access Denied |
+    +-----+--------------+---------------+
