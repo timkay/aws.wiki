@@ -1,8 +1,8 @@
 You can delete multiple objects:
 
-    aws dmo [--quiet] bucket object [object...]
+    aws dmo [-v] [--quiet] bucket object [object...]
 
-deletes the list of objects from the bucket. The --quiet switch suppresses successful response information.
+deletes the list of objects from the bucket. The --quiet switch suppresses successful response information. The -v switch displays the XML request (among other things).
 
 If object is "-", then a list of files (separated by whitespace) is read from stdin:
 
