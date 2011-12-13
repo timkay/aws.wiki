@@ -1,0 +1,25 @@
+You can delete multiple objects:
+
+    aws dmo [--quiet] bucket object [object...]
+
+deletes the list of objects from the bucket. The --quiet switch suppresses successful response information.
+
+If object is "-", then a list of files (separated by whitespace) is read from stdin:
+
+    echo obj1 obj2 |aws dmo mybucket obj3 - obj4
+
+deletes obj3, obj1, obj2, and obj4 from mybucket.
+
+The native interface is also supported:
+
+    aws put -md5 bucket?delete file.xml
+
+or via stdin:
+
+    aws put -md5 bucket?delete <file.xml
+
+or generated from a script (also via stdin):
+
+    generate_xml |aws put -md5 bucket?delete
+
+deletes the objects according to the XML. The data read from stdin is stored in a temporary file.
