@@ -16,7 +16,7 @@ The native interface is also supported:
 
 or via stdin:
 
-    aws put -md5 bucket?delete <file.xml
+    aws put bucket?delete <file.xml
 
 or generated from a script (also via stdin):
 
