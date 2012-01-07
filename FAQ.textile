@@ -1,3 +1,6 @@
+This page is just getting started. Make sure to check out http://timkay.com/aws/howto.html
+
+
 h3. How do I run "aws" securely on Windows?
 
 (Thanks fisher82vendor!)
