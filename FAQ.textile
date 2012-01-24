@@ -3,7 +3,7 @@ This page is just getting started. Make sure to check out "http://timkay.com/aws
 
 h3. How do I specify to use use the standard or 'reduced redundancy' storage pools when issuing a put to S3?
 
-aws put "x-amz-storage-class: REDUCED_REDUNDANCY" test683 OverDrive.pm
+bq. aws put "x-amz-storage-class: REDUCED_REDUNDANCY" test683 OverDrive.pm
 
 Specify either STANDARD or REDUCED_REDUNDANCY
 
