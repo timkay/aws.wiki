@@ -1,9 +1,17 @@
 This page is just getting started. Make sure to check out "http://timkay.com/aws/howto.html":http://timkay.com/aws/howto.html
 
 
+h3. I do I specify to use use the standard or 'reduced redundancy' storage pools when issuing a put to S3?
+
+aws put "x-amz-storage-class: REDUCED_REDUNDANCY" test683 OverDrive.pm
+
+Specify either STANDARD or REDUCED_REDUNDANCY
+
+(Thanks, Shane!)
+
 h3. How do I run "aws" securely on Windows?
 
-(Thanks fisher82vendor!)
+(Thanks, fisher82vendor!)
 
 bq. Here is how to use it on Windows in secure mode:
 * Open Firefox and go to this URL: https://s3.amazonaws.com/connection/test
