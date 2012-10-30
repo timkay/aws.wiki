@@ -32,4 +32,4 @@ You can specify a specific role using `--role=ROLE`, where `ROLE` is the name of
 
 For most users it means this: If you have a ~/.awssecret file, then it will be used unless you specify `--role`. If you have no `~/.awssecret` file, then `--role` is assumed.
 
-Thus, on a server that is launched with a role, a user typically needs to do nothing related to keys... the keys are provided automatically.
+It's a lot of instructions to say that, on a server that is launched with a role, a user typically needs to do nothing related to keys... the keys are provided automatically.
