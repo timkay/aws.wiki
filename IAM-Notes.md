@@ -31,3 +31,5 @@ Define an IAM role, start an EC2 instance with that role, and then credentials b
 You can specify a specific role using `--role=ROLE`, where `ROLE` is the name of the role, and the temporary credentials for that role will be used. Otherwise, `--role` (without a value) says to use whatever role was defined when the instance was launched, and those credentials are used. If no --role is specified, then the other settings are checked (`--secrets-file=FILE`, `~/.awssecret`, etc.) as well as environment variables (see above). If no other settings yield keys, then the role that was specified when the instance was launched will be used.
 
 For most users it means this: If you have a ~/.awssecret file, then it will be used unless you specify `--role`. If you have no `~/.awssecret` file, then `--role` is assumed.
+
+Thus, on a server that is launched with a role, a user typically needs to do nothing related to keys... the keys are provided automatically.
