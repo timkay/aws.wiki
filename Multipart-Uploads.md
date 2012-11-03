@@ -64,6 +64,28 @@ List all multipart uploads that are active for a given bucket.
 List the details of a particular multipart upload, including all parts.
 
     aws get test682/mputest?upload
+    <ListPartsResult xmlns="http://s3.amazonaws.com/doc/2006-03-01/">
+        <Bucket>test682</Bucket>
+        <Key>mputest</Key>
+        <UploadId>RiBj2R0wi096qIvptvmNo...</UploadId>
+        <StorageClass>STANDARD</StorageClass>
+        <PartNumberMarker>0</PartNumberMarker>
+        <NextPartNumberMarker>2</NextPartNumberMarker>
+        <MaxParts>1000</MaxParts>
+        <IsTruncated>false</IsTruncated>
+        <Part>
+                <PartNumber>1</PartNumber>
+                <LastModified>2012-11-03T03:28:32.000Z</LastModified>
+                <ETag>&quot;5f363e0e58a95f06cbe9bbc662c5dfb6&quot;</ETag>
+                <Size>5242880</Size>
+        </Part>
+        <Part>
+                <PartNumber>2</PartNumber>
+                <LastModified>2012-11-03T03:28:45.000Z</LastModified>
+                <ETag>&quot;26ab0db90d72e28ad0ba1e22ee510510&quot;</ETag>
+                <Size>2</Size>
+        </Part>
+    </ListPartsResult>
 
 Abort a multipart upload.
 
