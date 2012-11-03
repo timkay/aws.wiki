@@ -52,3 +52,19 @@ The second method is much easier. "aws" fills in all the blanks.
         <Key>mputest</Key>
         <ETag>&quot;80ec144fdfd47f7f32e96fc58b2e01ee-1&quot;</ETag>
     </CompleteMultipartUploadResult>
+
+You can upload a part again (perhaps it failed).
+
+    aws put test682/mputest?partNumber=2 2.part
+
+You can list all multipart uploads that are active for a given bucket.
+
+    aws get test682?uploads
+
+You can list the details of a particular upload, including all parts.
+
+    aws get test682/mputest?upload
+
+You can abort a multipart upload.
+
+    aws delete test682/mputest?upload
