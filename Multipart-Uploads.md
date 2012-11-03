@@ -1,5 +1,3 @@
-I am writing this page now... stay tuned
-
 Multipart uploads can be used two ways:
 
 1. You can specify all the parameters explicitely, or
