@@ -90,3 +90,7 @@ List the details of a particular multipart upload, including all parts.
 Abort a multipart upload.
 
     aws delete test682/mputest?upload
+
+Notes:
+
+* Each part must be at least 5MB, except for the last part.
