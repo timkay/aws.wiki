@@ -53,7 +53,7 @@ The second method is much easier. "aws" fills in all the blanks.
         <ETag>&quot;80ec144fdfd47f7f32e96fc58b2e01ee-1&quot;</ETag>
     </CompleteMultipartUploadResult>
 
-Upload a part again (perhaps it failed).
+Specify a part number explicitely (perhaps to upload the part again if it failed).
 
     aws put test682/mputest?partNumber=2 2.part
 
