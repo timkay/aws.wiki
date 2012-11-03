@@ -5,7 +5,7 @@ Multipart uploads can be used two ways:
 1. You can specify all the parameters explicitely, or
 2. You can let "aws" fill in the parameters for you.
 
-The first way looks like this:
+For the record, the first way looks like this:
 
     $ aws post test682/mputest?uploads
     <InitiateMultipartUploadResult xmlns="http://s3.amazonaws.com/doc/2006-03-01/">
@@ -28,6 +28,24 @@ The first way looks like this:
     </CompleteMultipartUpload>
     ^D
     $ aws post test682/mputest?uploadId=KQxiZ9rr8_eGZx_... mputest.xml
+    <CompleteMultipartUploadResult xmlns="http://s3.amazonaws.com/doc/2006-03-01/">
+        <Location>https://test682.s3.amazonaws.com/mputest</Location>
+        <Bucket>test682</Bucket>
+        <Key>mputest</Key>
+        <ETag>&quot;80ec144fdfd47f7f32e96fc58b2e01ee-1&quot;</ETag>
+    </CompleteMultipartUploadResult>
+
+The second method is much easier. "aws" fills in all the blanks.
+
+    $ aws post test682/mputest?uploads
+    <InitiateMultipartUploadResult xmlns="http://s3.amazonaws.com/doc/2006-03-01/">
+        <Bucket>test682</Bucket>
+        <Key>mputest</Key>
+        <UploadId>ggfgZUNWlfiypsxCe1NAd...</UploadId>
+    </InitiateMultipartUploadResult>
+    $ aws put test682/mputest?part 1.part
+    $ aws put test682/mputest?part 2.part
+    $ aws post test682/mputest?upload
     <CompleteMultipartUploadResult xmlns="http://s3.amazonaws.com/doc/2006-03-01/">
         <Location>https://test682.s3.amazonaws.com/mputest</Location>
         <Bucket>test682</Bucket>
