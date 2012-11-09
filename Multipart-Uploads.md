@@ -92,3 +92,4 @@ Abort a multipart upload.
 Notes:
 
 * Each part must be at least 5MB, except for the last part.
+* Be careful: If two separate multipart uploads target the same filename concurrently, you'll end up with a complete mess on your hands.
