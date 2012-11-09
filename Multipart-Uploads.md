@@ -93,3 +93,9 @@ Notes:
 
 * Each part must be at least 5MB, except for the last part.
 * Be careful: If two separate multipart uploads target the same filename concurrently, and you use the second method for upload (where you omit the upload ids), you'll end up with a complete mess on your hands.
+
+Uses for Multi-Part upload:
+
+* Upload files larger than 5GB.
+* Upload files more quickly. At some point, I will add a pseudo-streaming feature soon, where you can pipe many GB into aws, and it will upload 5MB (or whatever) at a time.
+* Mitigate race conditions: The code checks to see if uploading makes sense and starts the upload. While it's uploading, something happens, so that it shouldn't be uploaded. Too bad. Instead, do a multipart upload, upload the file, but don't "Complete" the upload. Now, check to see if the file should be uploaded, and if so, do the "Complete" step. Otherwise, "Abort".
