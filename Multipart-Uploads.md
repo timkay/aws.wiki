@@ -14,7 +14,7 @@ Multipart uploads can be used two ways:
 1. You can specify all the parameters explicitely, or
 2. You can let "aws" fill in the parameters for you.
 
-For the record, the first way looks like this. It's complicated, and you probably should skip to the second method below.
+For the record, the first way looks like this. It's complicated, and you probably should skip to the second method below (unless you might be uploading the same file twice concurrently).
 
     $ aws post test682/mputest?uploads
     <InitiateMultipartUploadResult xmlns="http://s3.amazonaws.com/doc/2006-03-01/">
