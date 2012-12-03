@@ -3,7 +3,7 @@
 Uses for Multi-Part upload:
 
 * Upload files larger than 5GB.
-* Upload files more quickly. (At some point, I will add a pseudo-streaming feature soon, where you can pipe many GB into aws, and it will upload 5MB (or whatever) at a time.)
+* Upload files more quickly. (At some point, will add a pseudo-streaming feature soon, where you can pipe many GB into aws, and it will upload 5MB (or whatever) at a time.)
 * Mitigate race conditions: The code checks to see if uploading makes sense and starts the upload. While it's uploading, something happens, so that it shouldn't be uploaded. Too bad. Instead, do a multipart upload, upload the file, but don't "Complete" the upload. Now, check to see if the file should be uploaded. If so, do the "Complete" step. Otherwise, "Abort".
 
 Multipart uploads can be used these ways:
