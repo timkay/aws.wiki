@@ -1,20 +1,19 @@
-Notes:
-
-* Each part must be at least 5MB, except for the last part.
-* Be careful: If two separate multipart uploads target the same filename concurrently, and you use the second method for upload (where you omit the uploadId), you'll end up with a complete mess on your hands.
+"aws" now supports multi-part upload seamlessly: if it is bigger than 5GB, the file will be uploaded using multi-part uploads. The current support for error checking and retries is limited. This issue will be addressed soon.
 
 Uses for Multi-Part upload:
 
 * Upload files larger than 5GB.
-* Upload files more quickly. At some point, I will add a pseudo-streaming feature soon, where you can pipe many GB into aws, and it will upload 5MB (or whatever) at a time.
+* Upload files more quickly. (At some point, I will add a pseudo-streaming feature soon, where you can pipe many GB into aws, and it will upload 5MB (or whatever) at a time.)
 * Mitigate race conditions: The code checks to see if uploading makes sense and starts the upload. While it's uploading, something happens, so that it shouldn't be uploaded. Too bad. Instead, do a multipart upload, upload the file, but don't "Complete" the upload. Now, check to see if the file should be uploaded. If so, do the "Complete" step. Otherwise, "Abort".
 
-Multipart uploads can be used two ways:
+Multipart uploads can be used these ways:
 
-1. You can specify all the parameters explicitely, or
-2. You can let "aws" fill in the parameters for you.
+1. "aws" automatically uses multi-part upload if the file is larger than 5GB
+2. specify --parts=N to force multi-part upload (e.g., aws put test682/ myfile.txt --parts=4)
+3. one part at a time, specifying all the parameters explicitely
+4. one part at a time, having "aws" fill in the parameters for you
 
-For the record, the first way looks like this. It's complicated, and you probably should skip to the second method below (unless you might be uploading the same file twice concurrently).
+If you want to upload one part at a time, the first way looks like this. It's complicated, and you probably should skip to the second method below (unless you might be uploading the same file twice concurrently).
 
     $ aws post test682/mputest?uploads
     <InitiateMultipartUploadResult xmlns="http://s3.amazonaws.com/doc/2006-03-01/">
@@ -99,3 +98,8 @@ List the details of a particular multipart upload, including all parts.
 Abort a multipart upload.
 
     aws delete test682/mputest?upload
+
+Notes:
+
+* Each part must be at least 5MB, except for the last part.
+* Be careful: If two separate multipart uploads target the same filename concurrently, and you use the second method for upload (where you omit the uploadId), you'll end up with a complete mess on your hands.
