@@ -103,3 +103,4 @@ Notes:
 
 * Each part must be at least 5MB, except for the last part.
 * Be careful: If two separate multipart uploads target the same filename concurrently, and you use the second method for upload (where you omit the uploadId), you'll end up with a complete mess on your hands.
+* Progress indicator does not work properly, as curl can't tell how big each part is. It says 100.0% all the time. You get one progress indicator for each part + 3 more indicators.
