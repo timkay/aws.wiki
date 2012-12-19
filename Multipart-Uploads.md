@@ -1,10 +1,8 @@
-"aws" now supports multi-part upload seamlessly: if it is bigger than 5GB, the file will be uploaded using multi-part uploads. The current support for error checking and retries is limited. This issue will be addressed soon.
+"aws" now supports multi-part upload seamlessly: if it is bigger than 5GB, the file automatically will be uploaded using multi-part uploads.
 
-Uses for Multi-Part upload:
+Use "aws" as you normally would: "aws put BUCKET/OBJECT file". Use --progress and --parts=N to show progress. (See the last Note below.)
 
-* Upload files larger than 5GB.
-* Upload files more quickly. (At some point, will add a pseudo-streaming feature soon, where you can pipe many GB into aws, and it will upload 5MB (or whatever) at a time.)
-* Mitigate race conditions: The code checks to see if uploading makes sense and starts the upload. While it's uploading, something happens, so that it shouldn't be uploaded. Too bad. Instead, do a multipart upload, upload the file, but don't "Complete" the upload. Now, check to see if the file should be uploaded. If so, do the "Complete" step. Otherwise, "Abort".
+The current support for error checking and retries is limited. This issue will be addressed soon.
 
 Multipart uploads can be used these ways:
 
@@ -12,6 +10,14 @@ Multipart uploads can be used these ways:
 2. specify --parts=N to force multi-part upload (e.g., aws put test682/ myfile.txt --parts=4)
 3. one part at a time, specifying all the parameters explicitely
 4. one part at a time, having "aws" fill in the parameters for you
+
+Uses for Multi-Part upload:
+
+* Upload files larger than 5GB.
+* Upload files more quickly. (At some point, will add a pseudo-streaming feature soon, where you can pipe many GB into aws, and it will upload 5MB (or whatever) at a time.)
+* Mitigate race conditions: The code checks to see if uploading makes sense and starts the upload. While it's uploading, something happens, so that it shouldn't be uploaded. Too bad. Instead, do a multipart upload, upload the file, but don't "Complete" the upload. Now, check to see if the file should be uploaded. If so, do the "Complete" step. Otherwise, "Abort".
+
+"aws" will automatically enable multi-part uploads if the file is larger than 5GB.
 
 If you want to upload one part at a time, the first way looks like this. It's complicated, and you probably should skip to the second method below (unless you might be uploading the same file twice concurrently).
 
@@ -103,4 +109,4 @@ Notes:
 
 * Each part must be at least 5MB, except for the last part.
 * Be careful: If two separate multipart uploads target the same filename concurrently, and you use the second method for upload (where you omit the uploadId), you'll end up with a complete mess on your hands.
-* Progress indicator does not work properly, as curl can't tell how big each part is. It says 100.0% all the time. You get one progress indicator for each part + 3 more indicators.
+* Progress indicator does not work properly, as curl can't tell how big each part is. It says 100.0% all the time. However, you will see one progress bar for each part + 3 more bars. To get a better progress indication, use --progress with --parts=N, where N is large. Then you'll see N + 3 progress bars. For exampoe, if you say --parts=97, then you will get 100 progress bars total.
