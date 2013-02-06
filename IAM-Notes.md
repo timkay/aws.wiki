@@ -1,5 +1,5 @@
 "aws" supports IAM.
-
+    
 Temporary credentials are now supported. (For IAM/EC2 roles, see below). An additional parameter needs to be provided. The format of the `--secrets-file=FILE` file (default `~/.awssecret`) is now:
 
     AWS_ACCESS_KEY
@@ -33,3 +33,36 @@ You can specify a specific role using `--role=ROLE`, where `ROLE` is the name of
 For most users it means this: If you have a ~/.awssecret file, then it will be used unless you specify `--role`. If you have no `~/.awssecret` file, then `--role` is assumed.
 
 It's a lot of instructions to say that, on a server that is launched with a role, a user typically needs to do nothing related to keys... the keys are provided automatically.
+
+
+## Notes from Yue Liu ##
+
+AWS Identity and Access Management (IAM) allows developers to manage the permissions of their resources in a finer granularity, and therefore provides stronger security.  For example, our AWS account has various S3 buckets, e.g., client-data, client-credentials. We allow anyone in the development team to access client-data, but do not want to give these developers the full credentials of our AWS account, since that will expose more sensitive data, e.g., client-credentials.
+
+In order to achieve this, we can create a IAM user under our AWS account, and set the user's permission to allow access to the bucket client-data. Then on the machines that use aws to access client-data, stores the user's credentials in ~/.awssecret. Following is a step-by-step guide of the above example.
+
+1. Create a IAM user
+
+2. Set the user permission as below
+
+3. Upon finishing creating the user, the system will provide a one-time opportunity to store the credentials of the user. Copy them in ~/.awssecret on the machines where you'd like to issue aws commands: the Access Key ID on the first line and the Secret Access Key on the second line.
+
+4. Now try fire "aws put client-data/newfle.txt ~/newfile.txt". It should just work!
+
+Permissions:
+
+    {
+        "Statement": [
+            {
+                "Sid": "AllowFullAccessToClientData",
+                "Action": [
+                    "s3:*"
+                ],
+                "Effect": "Allow",
+                "Resource": [
+                    "arn:aws:s3:::client-data",
+                    "arn:aws:s3:::client-data/*"
+                ]
+            }
+        ]
+    }
