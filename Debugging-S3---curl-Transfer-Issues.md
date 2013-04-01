@@ -8,5 +8,8 @@ The following sequence creates a file hello.txt, creates a signed URL, and then 
     $ echo $URL
     https://test681.s3.amazonaws.com/hello.txt?AWSAccessKeyId=AK...AA&Expires=1362586485&Signature=QO...Q%3D
     $ curl $URL --upload hello.txt
-    $ aws get test681/hello.txt
+    $ URL=`aws get test681/hello.txt --expire-time=1d --request`
+    $ echo $URL
+    https://test681.s3.amazonaws.com/hello.txt?AWSAccessKeyId=AK...AA&Expires=1364912980&Signature=T8...8%3D
+    $ curl $URL
     hello, world
