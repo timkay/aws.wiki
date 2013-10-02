@@ -1,4 +1,3 @@
-
 Make sure to download "aws" dated at least 2013-10-01, as it adds support for specifying an SSL certificate.
 
 Here is an example of how to create an HTTP endpoint:
@@ -18,6 +17,8 @@ To list server certificates:
 You can find the arn in the list. The one I just created:
 
     arn:aws:iam::262088988105:server-certificate/MyCertificate
+
+(It's a self-signed certificate. Feel free to use it. You'll get encryption but no server authentication. Thus, the browser will ask you if you are sure.)
 
 Then to create the load balancer:
 
