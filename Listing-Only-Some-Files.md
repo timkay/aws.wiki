@@ -75,6 +75,8 @@ The last example is included to reinforce the point that S3 does not have subdir
 
 ### Use Multiple Calls
 
-You can disable the automatic iteration through the entire result set. By default, a single call to S3 will return 1,000 objects. You can request this behavior with --batch=X, which causes "aws" to return the results from a single call to S3. Because S3 returns at most 1,000 results in a call, --batch=X causes "aws" to return at most 1,000 results.
+S3 returns at most 1,000 objects at a time, so "aws ls" makes multiple calls to retrieve a list of all objects in the bucket. You can disable the automatic iteration with --batch=X, which causes "aws" to return the results from a single call to S3. Because S3 returns at most 1,000 results in a call, --batch=X causes "aws" to return at most 1,000 results.
 
-The value X is used to specify a string that defines where the list should start. S3 will choose the first object whose key is larger than X. If you want to start with the first key, use --batch= with an empty string for X. (The equal sign is required. Do not use --batch, which will set X to 1.)
+The value X is the "marker", used to define where the list should start. S3 will choose the first object whose key is larger than X. If you want to start with the first key in the bucket, use "--batch=" with an empty string for X. (The equal sign is required. Do not use "--batch", because it will set X to 1.)
+
+You can combine --batch=X with --max
