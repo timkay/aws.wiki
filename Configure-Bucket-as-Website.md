@@ -37,7 +37,7 @@ Create a bucket, configure it as a website, make it world readable, add some con
 
 Create a DNS CNAME entry:
 
-    web CNAME s3.amazonaws.com
+    web CNAME web.timkay.com.s3-website-us-east-1.amazonaws.com.
 
 
 ### Content-Type Header
