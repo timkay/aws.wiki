@@ -1,4 +1,6 @@
-NOTE: This page is in progress. I can't make it work, even through the AWS Console. If anybody can show me how to make the bucket name call up the index page or make redirection from one bucket to another work, I'd appreciate it. (Below I show you how to use "aws" to manipulate these settings. The problem is that, once set, they don't do as advertized.)
+This document shows you how to configure a bucket as a website, using just the "aws" command line.
+
+NOTE: I have been unable to get website redirection working, using just the AWS Console. Any help would be appreciated.
 
 Create a file "website.json", containing a bucket policy that allows everybody to read the contents. Change web.timkay.com to your domain name.
 
@@ -39,6 +41,10 @@ Create a DNS CNAME entry:
 
     web CNAME web.timkay.com.s3-website-us-east-1.amazonaws.com.
 
+### See It Work
+
+http://web.timkay.com - shows the index.html file
+http://web.timkay.com/missing - shows the 4XX.html file
 
 ### Content-Type Header
 
