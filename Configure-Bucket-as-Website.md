@@ -1,4 +1,4 @@
-NOTE: This page is in progress. I can't make it work, even using the AWS Console. If anybody can show me how to make the bucket name call up the index page or make redirection from one bucket to another work, I'd appreciate it. (Below I show you how to use "aws" to manipulate these settings. The problem is that, once set, they don't do as advertized.)
+NOTE: This page is in progress. I can't make it work, even through the AWS Console. If anybody can show me how to make the bucket name call up the index page or make redirection from one bucket to another work, I'd appreciate it. (Below I show you how to use "aws" to manipulate these settings. The problem is that, once set, they don't do as advertized.)
 
 Create a file "website.json", containing a bucket policy that allows everybody to read the contents. Change web.timkay.com to your domain name.
 
