@@ -1,6 +1,6 @@
 Welcome to the "aws" wiki!
 
-bq. * * * FOR DOCUMENTATION OF INDIVIDUAL FEATURES, CLICK ON THE  "Pages"  LINK ABOVE * * *
+bq. * * * FOR DOCUMENTATION OF INDIVIDUAL FEATURES, look at the "Pages" links to the right * * *
 
 The "aws" tool is used from the command line to access Amazon EC2, Amazon S3, and Amazon SQS.  We don't know how many people are using it because Amazon provides no such statistics.  Our best guess is that "aws" is very popular.  It is probably the most popular command line tool outside Amazon's own tools.  And we know that some Amazon employees are starting to use "aws" instead.
 
