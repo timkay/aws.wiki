@@ -1,4 +1,4 @@
-Here is an example of SimpleDB, including the use of NextToken. It seems important to use --xml on the select, so that NextToken is displayed with newlines. (The NextToken does not seem to work without the newlines.)
+Here is an example of SimpleDB, including the use of NextToken. It seems important to use --xml on the select, so that NextToken is displayed with newlines. (The NextToken does not seem to work without the newlines, as the grid display corrupts the value.)
 
     aws create-domain timkay
     aws patt timkay -i testItem -n testName -v testValue
