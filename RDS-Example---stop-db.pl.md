@@ -1,5 +1,7 @@
 Requires aws with RDS support, of course. :)
 
+Until you are confident this does the job, make sure you have a backup of your database!
+
 This is an example perl script to stop an RDS database instance so that it may be restarted later with the companion script start-db.pl.
 
 Its only been used on Windows hence the use of the 'pl' extension. It should work on Linux by just removing the '.pl' in the script.
