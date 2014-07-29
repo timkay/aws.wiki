@@ -9,9 +9,8 @@ Its only been used on Windows hence the use of the 'pl' extension. It should wor
 Even though its perl, the code is commented. ;) It should be clear how it works.
 
 I've not relied on return codes to know if an action has succeeded. All important commands are followed by a describe to ensure the database or snapshot instance is in the correct state.
- 
-`
 
+```perl 
     #!/usr/bin/perl -w
     
     use strict;
@@ -98,4 +97,4 @@ I've not relied on return codes to know if an action has succeeded. All importan
     Param 2 - wait time in seconds defaults to 3. Script MUST wait so a wait time of 0 is ignored
     USAGE
     }
-`
+```
