@@ -46,10 +46,15 @@ I've not relied on return codes to know if an action has succeeded. All importan
         $wait = $wait_arg;
     }
     
+    my($result);
+
+    # Ensure the database exists
+    $result = `aws.pl ddb $instanceId --max-records 20`;
+
+    $result =~ /<DBInstanceIdentifier>$instanceId<\/DBInstanceIdentifier>/s or die "DB Instance $instanceId does not exist. Operation aborted.\n";
+
     # Delete existing snapshot
     system  "perl aws.pl deldbsnap $snapshotId --wait=1";
-    
-    my($result);
     
     # Create a new snapshot
     system "perl aws.pl cdbsnap $instanceId -s $snapshotId --wait=$wait";
