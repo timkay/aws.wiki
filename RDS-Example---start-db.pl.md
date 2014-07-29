@@ -11,8 +11,8 @@ I've not relied on return codes to know if an action has succeeded. All importan
 The database instance will be exactly the same as it was when it was stopped, in the same AZ, though with a specified security group and the backup retention set to 1. The latter may be removed for mysql 5.6. Its required for mysql 5.1 otherwise the backup retention is set to 0.
 
 This script has an embedded security group in it which must be changed or an appropriate security group may be specified on the command line.
-`
 
+```perl
     #!/usr/bin/perl -w
     
     use strict;
@@ -101,4 +101,4 @@ This script has an embedded security group in it which must be changed or an app
     Param 2 - vpc security group to assign
     USAGE
     }
-`
+```
