@@ -34,7 +34,7 @@ where the resource is generalized to:
 `arn:awsd:rds:<region>:<account>:<resource type>:<DB Instance Identifier>`
 
 ###restore-db-instance-from-db-snapshot (rdb)
-See the wiki page[[Link Text|WikiLink]]
+[[rdb example|RDS Example start db.pl]]
 
 CopyDBSnapshot
 
