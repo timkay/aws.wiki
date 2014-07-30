@@ -22,7 +22,7 @@ The following actions are supported. The up-to-date list may be obtained by runn
 
 The parameters for each action may be obtained by running aws <action> --help. e.g. aws ddb --help
 
-`describe-db-instances ddb [DBInstanceIdentifier] [--marker Marker] [--max-records MaxRecords|-m MaxRecords] [--filter ]'
+`describe-db-instances ddb [DBInstanceIdentifier] [--marker Marker] [--max-records MaxRecords|-m MaxRecords] [--filter ]`
 
 ###add-tags-to-resource (cdbtags)
 This is for all kinds of resources so its fully qualified. Tags are formatted as key=value pairs and multiple tags have multiple `--tags` parameters:
@@ -34,18 +34,14 @@ where the resource is generalized to:
 `arn:awsd:rds:<region>:<account>:<resource type>:<DB Instance Identifier>`
 
 ###restore-db-instance-from-db-snapshot (rdb)
-[[rdb example|RDS Example start db.pl]]
+See the wiki for RDS Example start db.pl, for an example usage of rdb.
 
-CopyDBSnapshot
+A restored DB instance is not identical to the original. It will be started in a random AZ, it will not have a VPC security group and if its a MySQL database before 5.6, it will not retain the original backup retention period - its set to 0. Or maybe its not the version of MySQL but when the DB instance was launched. The example shows one way to restore the missing attributes.
+
+###copy-db-snapshot (cpdbsnap)
 
 Only automated snapshots may be copied using this api and they can only be copied FROM the source region to the CURRENT region. At least, thats what works. Maybe I'm using the parameters incorrectly.
 
-This copies the automated snapshot 'rds:lansadbinstance-2014-07-22-16-36' from Sydney to N. Virginia and names the target snapshot 'cp-region-snapshot' and tags it type=copy:
+This copies the automated snapshot `rds:lansadbinstance-2014-07-22-16-36` from Sydney to N. Virginia and names the target snapshot `cp-region-snapshot` and tags it `type=copy`:
 
-cpdbsnap arn:aws:rds:ap-southeast-2:775488040364:snapshot:rds:lansadbinstance-2014-07-22-16-36 -t cp-region-snapshot --tag type=copy --region us-east-1
-
-cdbsnap loadtestlansa -s bsnapshot --wait
-
-DescribeDBSnapshots
-ddbsnap -i loadtestlansa
-
+`cpdbsnap arn:aws:rds:ap-southeast-2:775488040364:snapshot:rds:lansadbinstance-2014-07-22-16-36 -t cp-region-snapshot --tag type=copy --region us-east-1`
