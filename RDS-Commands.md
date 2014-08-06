@@ -40,8 +40,17 @@ A restored DB instance is not identical to the original. It will be started in a
 
 ###copy-db-snapshot (cpdbsnap)
 
-Only automated snapshots may be copied using this api and they can only be copied FROM the source region to the CURRENT region. At least, thats what works. Maybe I'm using the parameters incorrectly.
+Automated snapshots and manual snapshots are copied with a different syntax for the uri. Snapshots may be copied using this api and they can only be copied FROM the source region to the CURRENT region. 
+
+#####uri syntax for a snapshot
+
+`arn:aws:rds:[SRC REGION]:[AWS ACCOUNT NUMBER]:snapshot:[SRC SNAPSHOT NAME]`
+
+Note that an automated snapshot name as listed in the AWS console requires the 'rds:' prefix.
 
 This copies the automated snapshot `rds:lansadbinstance-2014-07-22-16-36` from Sydney to N. Virginia and names the target snapshot `cp-region-snapshot` and tags it `type=copy`:
 
 `cpdbsnap arn:aws:rds:ap-southeast-2:775488040364:snapshot:rds:lansadbinstance-2014-07-22-16-36 -t cp-region-snapshot --tag type=copy --region us-east-1`
+
+Manual snapshots may only be copied to another region.
+Only one snapshot may be copied across region at a time.
