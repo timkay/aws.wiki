@@ -1,4 +1,4 @@
-Use the --fail option to tell curl to suppress returning an error document and instead set the exit status to 22.
+Use the `--fail` option to tell curl to suppress returning an error document and instead set the exit status to 22.
 
 From the [curl documentation](http://curl.haxx.se/docs/manpage.html#-f):
 
