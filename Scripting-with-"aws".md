@@ -1,4 +1,4 @@
-Use the `--fail` option to tell curl to suppress returning an error document and instead set the exit status to 22.
+Use the `--fail` option to tell curl to suppress returning an error document and instead set the exit status to 22. You can specify --fail directly on the "aws" command line, and it will be passed through to curl.
 
 From the [curl documentation](http://curl.haxx.se/docs/manpage.html#-f):
 
